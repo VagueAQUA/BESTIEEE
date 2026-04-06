@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry, Bestie! 🥺💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating hearts animation */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff69b4;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: bounceIn 1s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5em;
+            color: #ff6b9d;
+            text-shadow: 3px 3px 0px #ffe4e1;
+            margin-bottom: 20px;
+            animation: wiggle 2s infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 7%, 14%, 21% { transform: rotateZ(0); }
+            3.5%, 10.5%, 17.5% { transform: rotateZ(2deg); }
+        }
+        
+        .emoji-cloud {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        
+        .apology-text {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            margin: 30px 0;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .promise-box {
+            background: linear-gradient(45deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(255, 182, 159, 0.3);
+            border: 3px dashed #ff6b9d;
+        }
+        
+        .promise-box h3 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b9d;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .promise-list {
+            list-style: none;
+            font-size: 1.1em;
+        }
+        
+        .promise-list li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .promise-list li::before {
+            content: "💖";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        .forgive-btn {
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.4em;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            margin: 30px 0;
+        }
+        
+        .forgive-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 107, 157, 0.6);
+        }
+        
+        .forgive-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        .friend-name {
+            color: #ff6b9d;
+            font-weight: 600;
+            font-size: 1.4em;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            font-size: 1.1em;
+            color: #666;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5em;
+            }
+            
+            .emoji-cloud {
+                font-size: 3em;
+            }
+            
+            .apology-text {
+                font-size: 1.1em;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1 class="title">I'm SO Sorry to make you feel like that 🥺</h1>
+        
+        <div class="emoji-cloud">
+            💔 ➡️ ❤️💕✨
+        </div>
+        
+        <div class="apology-text">
+            <p>Hey <span class="friend-name">[puchuu]</span>! 😭</p>
+            <p> I never meant to hurt you. You're my favorite person and my absolute best friend! 🥰</p>
+            <p>Please forgive me? I'll give you chocoooo 🍦🤗</p>
+        </div>
+        
+        <div class="promise-box">
+            <h3> 💖</h3>
+            <ul class="promise-list">
+                <li>Lob you forever & always! 💕</li>
+            </ul>
+        </div>
+        
+        <button class="forgive-btn" onclick="forgiveMe()">
+            💕 I FORGIVE YOU, BESTIE! 💕
+        </button>
+        
+        <div class="footer">
+            <p>Made with all my love just for you! 🌸</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['💖', '💕', '💗', '💓', '💞'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+        
+        // Generate hearts continuously
+        setInterval(createHeart, 300);
+        
+        function forgiveMe() {
+            // Hide button and show celebration
+            document.querySelector('.forgive-btn').style.display = 'none';
+            
+            const celebration = document.createElement('div');
+            celebration.style.cssText = `
+                font-size: 3em;
+                font-family: 'Fredoka One', cursive;
+                color: #ff6b9d;
+                animation: bounce 1s infinite;
+                margin: 30px 0;
+            `;
+            celebration.innerHTML = 'YAY! 🥳💃 I LOVE YOU! 💖✨';
+            document.querySelector('.promise-box').after(celebration);
+            
+            // Extra hearts burst
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+        
+        // Personalize with friend's name (edit this!)
+        document.querySelector('.friend-name').textContent = 'BESTIE'; // Change to their name!
+    </script>
+</body>
+</html>
